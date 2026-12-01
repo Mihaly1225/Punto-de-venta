@@ -1,0 +1,19 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="mx.puntoventa">
+    <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature android:name="android.hardware.camera.any" android:required="false"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <application android:label="Punto de venta" android:theme="@style/PosTheme"
+        android:icon="@drawable/ic_launcher_boba" android:roundIcon="@drawable/ic_launcher_boba"
+        android:allowBackup="false">
+        <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <provider android:name=".ReportProvider" android:authorities="mx.puntoventa.reports"
+            android:exported="false" android:grantUriPermissions="true"/>
+        <activity android:name=".ScannerActivity" android:screenOrientation="portrait" android:exported="false"/>
+    </application>
+</manifest>
